@@ -70,7 +70,7 @@ Kubernetes ≥ 1.35 requires **cgroup v2**. Only supported guest OSes:
 
 Ubuntu 20.04 and Rocky/RHEL 8 (cgroup v1) are **not supported**. `vm_os` is set in `ansible-vars.yaml` / the template.
 
-`cluster_cri_version` must be **≥ 2.0.0** (containerd) for `KubeletCgroupDriverFromCRI` auto-detection (GA in K8s 1.34; required for K8s 1.36+ which drops the explicit `cgroupDriver` setting). Default: `2.2.2`.
+`cluster_cri_version` must be **≥ 2.0.0** (containerd) for `KubeletCgroupDriverFromCRI` auto-detection (GA in K8s 1.34; required for K8s 1.36+ which drops the explicit `cgroupDriver` setting). Default: `2.4.3`.
 
 ## Node Pool Pattern
 Defined in `terraform.tfvars` under `node_pools`. Reserved keys `control_plane` and `system` are split out in `locals.tf`; all other keys become worker node pools. Per-pool `flavor` (OpenStack) or CPU/memory overrides (vSphere) extend `node_pool_defaults`.

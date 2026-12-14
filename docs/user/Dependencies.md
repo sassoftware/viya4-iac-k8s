@@ -22,7 +22,7 @@ For dependency installation instructions and sources, links have been provided i
 | pip            | jmespath                                                                                                                                       | 1.0.1       |
 | ansible-galaxy | community.general                                                                                                                              | 8.4.0       |
 | ansible-galaxy | community.postgresql                                                                                                                           | 3.3.0       |
-| ansible-galaxy | kubernetes.core                                                                                                                                | 2.4.0       |
+| ansible-galaxy | kubernetes.core                                                                                                                                | 6.6.0       |
 | ansible-galaxy | ansible.posix                                                                                                                                  | 1.5.4       |
 | ansible-galaxy | ansible.utils                                                                                                                                  | 2.12.0      |
 
@@ -54,7 +54,7 @@ Example of using build arguments to control specific versions of dependencies in
 ```bash
 # Override kubectl version
 docker build \
- --build-arg KUBECTL_VERSION=1.35.6 \
+ --build-arg KUBECTL_VERSION=1.36.7 \
 	-t viya4-iac-k8s .
 ```
 

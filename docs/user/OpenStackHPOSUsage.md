@@ -5,24 +5,32 @@ HPOS (HPC/Private OpenStack) environment using `viya4-iac-k8s`.
 
 ## Table of Contents
 
-- [Prerequisites](#prerequisites)
-  - [Step 1 — Generate an SSH Keypair](#step-1--generate-an-ssh-keypair)
-  - [Step 2 — Upload the Public Key to OpenStack](#step-2--upload-the-public-key-to-openstack)
-  - [Step 3 — Create the OpenStack Credentials File](#step-3--create-the-openstack-credentials-file)
-  - [Step 4 — Source the Credentials File](#step-4--source-the-credentials-file)
-  - [Step 5 — Install the OpenStack CLI](#step-5--install-the-openstack-cli)
-  - [Step 6 — Allocate Floating IPs for the Cluster VIP and Load Balancer](#step-6--allocate-floating-ips-for-the-cluster-vip-and-load-balancer)
-- [Cluster Configuration](#cluster-configuration)
-  - [Step 7 — Create terraform.tfvars](#step-7--create-terraformtfvars)
-- [Execution](#execution)
-  - [Step 8 — Build the Docker Image (optional)](#step-8--build-the-docker-image-optional)
-  - [Step 9 — Provision and Install](#step-9--provision-and-install)
-  - [Step 10 — Verify the Cluster](#step-10--verify-the-cluster)
-- [Install SAS Viya (DAC)](#install-sas-viya-dac)
-  - [Step 11 — Clone DAC and Build the Image](#step-11--clone-dac-and-build-the-image)
-  - [Step 12 — Prepare the DAC ansible-vars.yaml](#step-12--prepare-the-dac-ansible-varsyaml)
-  - [Step 13 — Run DAC](#step-13--run-dac)
-- [Tear Down](#tear-down)
+- [OpenStack HPOS Environment — Cluster Creation Guide](#openstack-hpos-environment--cluster-creation-guide)
+  - [Table of Contents](#table-of-contents)
+  - [Prerequisites](#prerequisites)
+    - [Step 1 — Generate an SSH Keypair](#step-1--generate-an-ssh-keypair)
+    - [Step 2 — Upload the Public Key to OpenStack](#step-2--upload-the-public-key-to-openstack)
+    - [Step 3 — Create the OpenStack Credentials File](#step-3--create-the-openstack-credentials-file)
+    - [Step 4 — Source the Credentials File](#step-4--source-the-credentials-file)
+    - [Step 5 — Install the OpenStack CLI](#step-5--install-the-openstack-cli)
+    - [Step 6 — Allocate Floating IPs for the Cluster VIP and Load Balancer](#step-6--allocate-floating-ips-for-the-cluster-vip-and-load-balancer)
+      - [How many LB IPs do you need?](#how-many-lb-ips-do-you-need)
+      - [Run the script](#run-the-script)
+  - [Cluster Configuration](#cluster-configuration)
+    - [Step 7 — Create terraform.tfvars](#step-7--create-terraformtfvars)
+  - [Execution](#execution)
+    - [Step 8 — Build the Docker Image (optional)](#step-8--build-the-docker-image-optional)
+    - [Step 9 — Provision and Install](#step-9--provision-and-install)
+      - [Option A — Native](#option-a--native)
+      - [Option B — Docker](#option-b--docker)
+    - [Step 10 — Verify the Cluster](#step-10--verify-the-cluster)
+  - [Install SAS Viya (DAC)](#install-sas-viya-dac)
+    - [Step 11 — Clone DAC and Build the Image](#step-11--clone-dac-and-build-the-image)
+    - [Step 12 — Prepare the DAC ansible-vars.yaml](#step-12--prepare-the-dac-ansible-varsyaml)
+    - [Step 13 — Run DAC](#step-13--run-dac)
+  - [Tear Down](#tear-down)
+      - [Option A — Native](#option-a--native-1)
+      - [Option B — Docker](#option-b--docker-1)
 
 ---
 
@@ -308,7 +316,7 @@ openstack_insecure          = true
 
 # Kubernetes
 cluster_version     = "1.36.0"   # Latest supported: 1.33.x – 1.36.x
-cluster_cri_version = "2.2.2"
+cluster_cri_version = "2.4.3"
 cluster_domain      = "<your-dns-zone>"   # ← CHANGE: your tenant DNS domain, e.g. myproject.openstack.example.com
 
 # VIP — populated by allocate-vip.sh (Step 6)

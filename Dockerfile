@@ -36,8 +36,8 @@ ENV VIRTUAL_ENV="/opt/venv"
 # -----------------------------------------------------------------------------
 FROM baseline AS tool_builder
 
-ARG HELM_VERSION=3.17.1
-ARG KUBECTL_VERSION=1.35.6
+ARG HELM_VERSION=4.3.2
+ARG KUBECTL_VERSION=1.36.7
 ARG TERRAFORM_VERSION=1.10.5
 
 WORKDIR /build
@@ -51,10 +51,10 @@ RUN curl -sLo kubectl \
 
 # Helm
 RUN curl -fsSL \
-    https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 \
-    -o get-helm-3 && \
-    chmod +x get-helm-3 && \
-    ./get-helm-3 --version v${HELM_VERSION} --no-sudo
+    https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 \
+    -o get-helm-4 && \
+    chmod +x get-helm-4 && \
+    ./get-helm-4 --version v${HELM_VERSION} --no-sudo
 
 # Terraform
 RUN curl -fsSL https://apt.releases.hashicorp.com/gpg | \

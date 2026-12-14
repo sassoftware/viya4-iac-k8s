@@ -161,8 +161,8 @@
 
 - name: Download helm installation script
   ansible.builtin.get_url:
-    url: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
-    dest: /tmp/get-helm-3
+    url: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+    dest: /tmp/get-helm-4
     validate_certs: false
     mode: "0755"
   tags:
@@ -170,7 +170,7 @@
     - update
 
 - name: Execute helm installation script
-  ansible.builtin.command: /tmp/get-helm-3 --version v{{ kubernetes_helm_version }} --no-sudo
+  ansible.builtin.command: /tmp/get-helm-4 --version v{{ kubernetes_helm_version }} --no-sudo
   environment:
     PATH: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
   tags:
