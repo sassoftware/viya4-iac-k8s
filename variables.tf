@@ -411,12 +411,12 @@ variable "cluster_domain" {
 
 variable "cluster_version" {
   type        = string
-  description = "Kubernetes version to install. Supported versions: 1.33.x, 1.34.x, 1.35.x, 1.36.x"
-  default     = "1.35.0"
+  description = "Kubernetes version to install. Supported versions: 1.34.x, 1.35.x, 1.36.x, 1.37.x"
+  default     = "1.36.0"
 
   validation {
     condition     = can(regex("^1\\.(3[3-6])\\.", var.cluster_version))
-    error_message = "ERROR: cluster_version must be a supported Kubernetes version: 1.33.x, 1.34.x, 1.35.x, or 1.36.x"
+    error_message = "ERROR: cluster_version must be a supported Kubernetes version: 1.34.x, 1.35.x, 1.36.x or 1.37.x"
   }
 }
 
@@ -427,7 +427,7 @@ variable "cluster_cni" {
 
 variable "cluster_cni_version" {
   type    = string
-  default = "3.32.1"
+  default = "3.33.1"
 }
 
 variable "cluster_cri" {
@@ -438,7 +438,7 @@ variable "cluster_cri" {
 variable "cluster_cri_version" {
   type        = string
   description = "Version of containerd to install. Must be >= 2.0.0 for KubeletCgroupDriverFromCRI auto-detection (GA in K8s 1.34). Required for K8s 1.36+ which drops the cgroupDriver setting."
-  default     = "2.2.2"
+  default     = "2.4.3"
 }
 
 variable "cluster_service_subnet" {

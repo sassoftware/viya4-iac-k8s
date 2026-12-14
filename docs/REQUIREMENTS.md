@@ -25,6 +25,10 @@ Table of Contents
     - [vCenter/vSphere Sample tfvars File](#vcentervsphere-sample-tfvars-file)
     - [Physical Machine or VM Sample Inventory File](#physical-machine-or-vm-sample-inventory-file)
   - [Deployment](#deployment)
+    - [NFS CSI Driver - Default Storage Class](#nfs-csi-driver---default-storage-class)
+- [viya4-deployment compatibility variables](#viya4-deployment-compatibility-variables)
+    - [NFS Namespace Directory Management](#nfs-namespace-directory-management)
+  - [Logging and Monitoring](#logging-and-monitoring)
   - [Third-Party Tools](#third-party-tools)
 
 ## Operating System
@@ -215,11 +219,11 @@ vsphere_network       = "" # Name of the network to to use for the VMs
 system_ssh_keys_dir = "~/.ssh" # Directory holding public keys to be used on each machine
 
 # Kubernetes - Cluster
-cluster_version        = "1.35.0"                       # Kubernetes version
+cluster_version        = "1.36.0"                       # Kubernetes version
 cluster_cni            = "calico"                        # Kubernetes Container Network Interface (CNI)
-cluster_cni_version    = "3.32.1"                        # Kubernetes Container Network Interface (CNI) Version
+cluster_cni_version    = "3.33.1"                        # Kubernetes Container Network Interface (CNI) Version
 cluster_cri            = "containerd"                    # Kubernetes Container Runtime Interface (CRI)
-cluster_cri_version    = "2.2.2"                         # Kubernetes Container Runtime Interface (CRI) Version
+cluster_cri_version    = "2.4.3"                         # Kubernetes Container Runtime Interface (CRI) Version
 cluster_service_subnet = "10.35.0.0/16"                  # Kubernetes service subnet
 cluster_pod_subnet     = "10.36.0.0/16"                  # Kubernetes Pod subnet
 cluster_domain         = "sample.domain.foo.com"         # Cluster domain suffix for DNS
@@ -522,9 +526,9 @@ kubernetes_version         : ""
 kubernetes_upgrade_allowed : true
 kubernetes_arch            : "{{ vm_arch }}"
 kubernetes_cni             : "calico"           # Choices : [calico]
-kubernetes_cni_version     : "3.32.1"           # Choices : [3.32.1]
+kubernetes_cni_version     : "3.33.1"           # Choices : [3.33.1]
 kubernetes_cri             : "containerd"       # Choices : [containerd]
-kubernetes_cri_version     : "2.2.2"            # Choices : [2.2.2]
+kubernetes_cri_version     : "2.4.3"            # Choices : [2.4.3]
 kubernetes_service_subnet  : ""
 kubernetes_pod_subnet      : ""
 
@@ -723,4 +727,4 @@ The third-party applications that are listed in the following table are supporte
 | [Ansible](https://www.ansible.com/) | Core 2.16.1 |
 | [Terraform](https://www.terraform.io/) | 1.10.5 |
 | [Docker](https://www.docker.com/) | 20.10.17 |
-| [Helm](https://helm.sh/) | 3.17.1 |
+| [Helm](https://helm.sh/) | 4.3.2 |
